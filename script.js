@@ -36,7 +36,7 @@
   let ac = null, dg = null, on = false;
   function chime(notes) {
     if (!on || !ac) return;
-    const list = notes ||;
+    const list = notes || Array.of(587, 880);
     list.forEach((f, i) => {
       const o = ac.createOscillator();
       const g = ac.createGain();
@@ -60,7 +60,7 @@
       dg = ac.createGain();
       dg.gain.value = 0.03;
       dg.connect(ac.destination);
-      [196, 293.66, 392].forEach((f) => {
+      Array.of(196, 293.66, 392).forEach((f) => {
         const o = ac.createOscillator();
         o.frequency.value = f;
         o.connect(dg);
@@ -71,7 +71,7 @@
     on = !on;
     dg.gain.setTargetAtTime(on ? 0.03 : 0, ac.currentTime, 0.3);
     sBtn.textContent = on ? "♪ Sound: On" : "♪ Sound: Off";
-    if (on) chime([523, 659, 784]);
+    if (on) chime(Array.of(523, 659, 784));
   };
 
   function castle() {
@@ -86,14 +86,15 @@
     x.lineTo(140, -18);
     x.lineTo(320, 120);
     x.fill();
-    const towers = [
-      [-120, -120, 34, 28],
-      [-76, -155, 42, 42],
-      [-24, -185, 50, 50],
-      [34, -148, 52, 36],
-      [96, -158, 38, 42]
-    ];
-    towers.forEach(([bx, by, bw, sp]) => {
+    const towers = Array.of(
+      Array.of(-120, -120, 34, 28),
+      Array.of(-76, -155, 42, 42),
+      Array.of(-24, -185, 50, 50),
+      Array.of(34, -148, 52, 36),
+      Array.of(96, -158, 38, 42)
+    );
+    towers.forEach((tw) => {
+      const bx = tw.at(0), by = tw.at(1), bw = tw.at(2), sp = tw.at(3);
       x.fillStyle = "#0a1020";
       x.fillRect(bx, by, bw, -by + 12);
       x.beginPath();
@@ -146,7 +147,7 @@
   tick();
 
   const lily = '<svg class="bloom-lily" viewBox="0 0 100 100"><g transform="translate(50,50)">' +
-    [0, 60, 120, 180, 240, 300]
+    Array.of(0, 60, 120, 180, 240, 300)
       .map((a) => '<path d="M0,-42 C11,-24 11,-6 0,0 C-11,-6 -11,-24 0,-42Z" fill="#fcfaf5" stroke="#e0d5c0" transform="rotate(' + a + ')"/>')
       .join("") +
     '<circle r="5" fill="#e6be5c"/></g></svg>';
@@ -159,25 +160,25 @@
     '<ellipse cx="14" cy="22" rx="12" ry="16" fill="#d6bdf2"/>' +
     '<circle cy="4" r="6" fill="#9c59d1"/></g></svg>';
 
-  const Q = [
-    ["How old was Harry Potter during the Triwizard Tournament?", ["13", "14", "15", "16"], 1, "Harry was 14 during Goblet of Fire."],
-    ["Which Hogwarts house did Cedric Diggory belong to?", ["Gryffindor", "Ravenclaw", "Hufflepuff", "Slytherin"], 2, "Cedric was a proud Hufflepuff champion."],
-    ["What is the name of Harry's owl?", ["Errol", "Pigwidgeon", "Hedwig", "Hermes"], 2, "Hedwig was Hagrid's snowy owl gift."],
-    ["What is the name of the magical sport played on flying broomsticks?", ["Quidditch", "Gobstones", "Exploding Snap", "Wizard Chess"], 0, "Quidditch uses the Quaffle, Bludgers, and Golden Snitch."],
-    ["What position does Harry play in Quidditch?", ["Keeper", "Beater", "Chaser", "Seeker"], 3, "Harry was the youngest Seeker in a century."],
-    ["What is the name of Harry's best friend who has red hair?", ["Neville Longbottom", "Ron Weasley", "Seamus Finnigan", "Dean Thomas"], 1, "Ron met Harry on the Hogwarts Express."],
-    ["Which magical school did Cedric Diggory attend?", ["Beauxbatons", "Durmstrang", "Hogwarts", "Ilvermorny"], 2, "Cedric represented Hogwarts alongside Harry."],
-    ["What is the name of the tournament involving three magical schools?", ["The House Cup", "The Triwizard Tournament", "The Goblet Games", "The Order Trials"], 1, "Hogwarts, Beauxbatons, and Durmstrang compete."],
-    ["Which spell is commonly used to disarm an opponent?", ["Lumos", "Expelliarmus", "Alohomora", "Wingardium Leviosa"], 1, "Expelliarmus became Harry's signature spell."],
-    ["What is the name of the prison guarded by Dementors?", ["Nurmengard", "Azkaban", "Little Hangleton", "Gringotts"], 1, "Azkaban sits on an island in the North Sea."],
-    ["Who is the headmaster of Hogwarts during most of Harry's school years?", ["Albus Dumbledore", "Severus Snape", "Minerva McGonagall", "Horace Slughorn"], 0, "Dumbledore led Hogwarts for most of Harry's years."],
-    ["What magical object allows Harry to become invisible?", ["The Time-Turner", "The Invisibility Cloak", "The Deluminator", "The Pensieve"], 1, "It once belonged to his father, James Potter."],
-    ["What creature does Harry encounter during the first Triwizard Tournament task?", ["A Basilisk", "A Hungarian Horntail dragon", "A Hippogriff", "An Acromantula"], 1, "Harry summoned his Firebolt to outfly it."],
-    ["What is the name of the magical map that reveals people's locations inside Hogwarts?", ["The Marauder's Map", "The Founder's Atlas", "The Prefect's Chart", "The Castle Ledger"], 0, "Hidden again with 'Mischief managed.'"],
-    ["What is the name of the tournament's winning trophy?", ["The Golden Chalice", "The Triwizard Cup", "The Goblet of Fire", "The Founder's Cup"], 1, "Harry and Cedric agreed to touch it together."]
-  ];
+  const Q = Array.of(
+    { q: "How old was Harry Potter during the Triwizard Tournament?", o: Array.of("13", "14", "15", "16"), r: 1, n: "Harry was 14 during Goblet of Fire." },
+    { q: "Which Hogwarts house did Cedric Diggory belong to?", o: Array.of("Gryffindor", "Ravenclaw", "Hufflepuff", "Slytherin"), r: 2, n: "Cedric was a proud Hufflepuff champion." },
+    { q: "What is the name of Harry's owl?", o: Array.of("Errol", "Pigwidgeon", "Hedwig", "Hermes"), r: 2, n: "Hedwig was Hagrid's snowy owl gift." },
+    { q: "What is the name of the magical sport played on flying broomsticks?", o: Array.of("Quidditch", "Gobstones", "Exploding Snap", "Wizard Chess"), r: 0, n: "Quidditch uses the Quaffle, Bludgers, and Golden Snitch." },
+    { q: "What position does Harry play in Quidditch?", o: Array.of("Keeper", "Beater", "Chaser", "Seeker"), r: 3, n: "Harry was the youngest Seeker in a century." },
+    { q: "What is the name of Harry's best friend who has red hair?", o: Array.of("Neville Longbottom", "Ron Weasley", "Seamus Finnigan", "Dean Thomas"), r: 1, n: "Ron met Harry on the Hogwarts Express." },
+    { q: "Which magical school did Cedric Diggory attend?", o: Array.of("Beauxbatons", "Durmstrang", "Hogwarts", "Ilvermorny"), r: 2, n: "Cedric represented Hogwarts alongside Harry." },
+    { q: "What is the name of the tournament involving three magical schools?", o: Array.of("The House Cup", "The Triwizard Tournament", "The Goblet Games", "The Order Trials"), r: 1, n: "Hogwarts, Beauxbatons, and Durmstrang compete." },
+    { q: "Which spell is commonly used to disarm an opponent?", o: Array.of("Lumos", "Expelliarmus", "Alohomora", "Wingardium Leviosa"), r: 1, n: "Expelliarmus became Harry's signature spell." },
+    { q: "What is the name of the prison guarded by Dementors?", o: Array.of("Nurmengard", "Azkaban", "Little Hangleton", "Gringotts"), r: 1, n: "Azkaban sits on an island in the North Sea." },
+    { q: "Who is the headmaster of Hogwarts during most of Harry's school years?", o: Array.of("Albus Dumbledore", "Severus Snape", "Minerva McGonagall", "Horace Slughorn"), r: 0, n: "Dumbledore led Hogwarts for most of Harry's years." },
+    { q: "What magical object allows Harry to become invisible?", o: Array.of("The Time-Turner", "The Invisibility Cloak", "The Deluminator", "The Pensieve"), r: 1, n: "It once belonged to his father, James Potter." },
+    { q: "What creature does Harry encounter during the first Triwizard Tournament task?", o: Array.of("A Basilisk", "A Hungarian Horntail dragon", "A Hippogriff", "An Acromantula"), r: 1, n: "Harry summoned his Firebolt to outfly it." },
+    { q: "What is the name of the magical map that reveals people's locations inside Hogwarts?", o: Array.of("The Marauder's Map", "The Founder's Atlas", "The Prefect's Chart", "The Castle Ledger"), r: 0, n: "Hidden again with 'Mischief managed.'" },
+    { q: "What is the name of the tournament's winning trophy?", o: Array.of("The Golden Chalice", "The Triwizard Cup", "The Goblet of Fire", "The Founder's Cup"), r: 1, n: "Harry and Cedric agreed to touch it together." }
+  );
 
-  const labels = [
+  const labels = Array.of(
     "",
     "Chapter I · The Invitation",
     "Chapter II · Arrival",
@@ -189,7 +190,7 @@
     "Chapter VIII · Surprise",
     "Chapter IX · The Letter",
     "Chapter X · Her Answer"
-  ];
+  );
 
   function mk(tag, cls, txt) {
     const e = document.createElement(tag);
@@ -215,7 +216,7 @@
   function go(n) {
     chime();
     ch = n;
-    pill.textContent = labels[n];
+    pill.textContent = labels.at(n);
     stage.scrollTop = 0;
     show(n);
   }
@@ -236,6 +237,8 @@
       w.append(s);
     } else if (n === 2) {
       w.append(
+    } else if (n === 2) {
+      w.append(
         mk("h1", "display-title", "WELCOME TO HOGWARTS, LOUISE."),
         mk("p", "subtitle", "Every great adventure begins with a little curiosity."),
         mk("p", "subtitle", "Tonight, your knowledge of the Wizarding World will be put to the test."),
@@ -244,3 +247,161 @@
     } else if (n === 3) {
       w.append(
         mk("p", "subtitle", "Knowledge is its own kind of magic."),
+        mk("h1", "display-title", "LOUISE'S WIZARDING WORLD TRIVIA"),
+        mk("p", "subtitle", "Fifteen questions. One magical adventure. How much do you really know about Harry Potter?"),
+        btn("Begin the Challenge", "magic-btn", () => {
+          qi = 0;
+          sc = 0;
+          go(4);
+        })
+      );
+    } else if (n === 4) {
+      const item = Q.at(qi);
+      lock = false;
+      const card = mk("div", "parchment");
+      const meta = mk("div", "quiz-meta");
+      meta.append(mk("span", "", "Question " + (qi + 1) + " of 15"), mk("span", "", "Score: " + sc));
+      const tr = mk("div", "progress-track");
+      const fl = mk("div", "progress-fill");
+      fl.style.width = Math.round((qi / 15) * 100) + "%";
+      tr.append(fl);
+      const list = mk("div", "options-list");
+      const ex = mk("div");
+      const letters = "ABCD";
+      item.o.forEach((optText, i) => {
+        const ob = btn("", "option-btn", () => {
+          if (lock) return;
+          lock = true;
+          if (i === item.r) {
+            sc++;
+            ob.classList.add("correct");
+            chime(Array.of(587, 784, 1046));
+          } else {
+            ob.classList.add("wrong");
+            list.children.item(item.r).classList.add("correct");
+            chime(Array.of(330, 294));
+          }
+          Array.from(list.children).forEach((b) => { b.disabled = true; });
+          fl.style.width = Math.round(((qi + 1) / 15) * 100) + "%";
+          ex.append(
+            mk("div", "explanation-box", item.n),
+            btn(qi === 14 ? "Continue Journey" : "Next Question", "magic-btn", () => {
+              if (qi === 14) go(5);
+              else { qi++; show(4); }
+            })
+          );
+        });
+        ob.append(mk("span", "opt-key", letters.charAt(i)), mk("span", "", optText));
+        list.append(ob);
+      });
+      card.append(meta, tr, mk("div", "quiz-question", item.q), list, ex);
+      w.append(card);
+    } else if (n === 5) {
+      const grid = mk("div", "houses-grid");
+      const houses = Array.of(
+        { k: "gryffindor", nm: "Gryffindor", tr: "Crimson & Gold" },
+        { k: "slytherin", nm: "Slytherin", tr: "Emerald & Silver" },
+        { k: "ravenclaw", nm: "Ravenclaw", tr: "Midnight Blue & Bronze" },
+        { k: "hufflepuff", nm: "Hufflepuff", tr: "Golden Yellow & Black" }
+      );
+      houses.forEach((h) => {
+        const hc = btn("", "house-card", () => {
+          Array.from(grid.children).forEach((e) => e.classList.remove("active"));
+          hc.classList.add("active");
+          chime(Array.of(523, 659));
+        });
+        hc.dataset.house = h.k;
+        hc.append(mk("span", "house-name", h.nm), mk("span", "house-trait", h.tr));
+        grid.append(hc);
+      });
+      w.append(
+        mk("p", "subtitle", "Every witch and wizard has a little magic of their own."),
+        grid,
+        mk("p", "subtitle", "Perhaps the most interesting thing about Hogwarts isn't the magic. It's the people who make the journey memorable."),
+        btn("Step Into the Night Garden", "magic-btn", () => go(6))
+      );
+    } else if (n === 6) {
+      w.append(
+        flowers(Array.of(lily, orchid, lily)),
+        mk("p", "subtitle", "Even in a world full of magic, the smallest details can be the most beautiful."),
+        flowers(Array.of(orchid, lily, orchid)),
+        btn("Continue", "magic-btn", () => go(7))
+      );
+    } else if (n === 7) {
+      const card = mk("div", "parchment");
+      card.style.textAlign = "center";
+      card.append(
+        mk("div", "wax-seal", "H"),
+        mk("div", "cert-title", "Your Hogwarts Adventure Is Complete!"),
+        mk("div", "cert-name", "LOUISE"),
+        mk("div", "score-badge", sc + " out of 15 correct answers"),
+        mk("p", "", "Certificate of Magical Knowledge — Thank you for taking this little adventure.")
+      );
+      w.append(card, btn("✉ One Last Surprise", "golden-envelope-btn", () => go(8)));
+    } else if (n === 8) {
+      const card = mk("div", "parchment");
+      card.style.textAlign = "center";
+      const s2 = mk("p", "", "Not every magical story is written in a book.\n\nSome begin with a simple question.");
+      s2.style.cssText = "white-space:pre-line;opacity:0;transition:opacity 1s;margin-top:14px;";
+      const ob = btn("Open the Letter", "magic-btn", () => go(9));
+      ob.style.cssText = "opacity:0;pointer-events:none;transition:opacity 0.9s;";
+      card.append(mk("div", "wax-seal", "L"), mk("p", "handwritten", "Before you go, there's something else..."), s2, ob);
+      w.append(flowers(Array.of(lily, orchid)), card);
+      setTimeout(() => {
+        s2.style.opacity = "1";
+        setTimeout(() => {
+          ob.style.opacity = "1";
+          ob.style.pointerEvents = "auto";
+        }, 1100);
+      }, 2800);
+    } else if (n === 9) {
+      const card = mk("div", "parchment");
+      const tgt = mk("div", "letter-lines handwritten");
+      const fq = mk("div", "question-centerpiece");
+      fq.append(mk("div", "big-q", "MAY I COURT YOU?"));
+      const sg = mk("div", "letter-sign handwritten", "— Sheikh");
+      const cr = mk("div", "choice-row");
+      cr.append(
+        btn("I'd love to.", "magic-btn", () => { ans = "yes"; go(10); }),
+        btn("I'd like some time.", "magic-btn ghost", () => { ans = "time"; go(10); })
+      );
+      card.append(tgt, fq, sg, cr);
+      w.append(flowers(Array.of(lily, orchid, lily)), card, flowers(Array.of(orchid, lily, orchid)));
+      const txt = "Dear Louise,\n\nI hope this little adventure brought you a smile.\n\nIt started with your idea about Harry Potter trivia, and I thought it would be nice to turn that little suggestion into something a bit more special.\n\nI wanted to create something that included a little of the magical world you enjoy, along with some of the beautiful details you like.\n\nAnd now, before this little adventure comes to an end, there's something I've been wanting to ask.\n\nI've genuinely enjoyed getting to know you, and I'd like to know if you'd be comfortable with taking things a little further.\n\nSo, Louise...";
+      let i = 0;
+      const iv = setInterval(() => {
+        if (ch !== 9) return clearInterval(iv);
+        tgt.textContent += txt.charAt(i);
+        i++;
+        if (i >= txt.length) {
+          clearInterval(iv);
+          setTimeout(() => {
+            fq.classList.add("show");
+            setTimeout(() => sg.classList.add("show"), 650);
+            setTimeout(() => cr.classList.add("show"), 1150);
+          }, 950);
+        }
+      }, 26);
+    } else {
+      const card = mk("div", "parchment");
+      card.style.textAlign = "center";
+      card.append(
+        mk(
+          "p",
+          "handwritten",
+          ans === "yes"
+            ? "Perhaps this is the beginning of a lovely new chapter.\n\nThank you for giving me a chance to know you more."
+            : "Of course, Louise.\n\nThere's no rush. Take all the time you need. I respect your feelings, and I'm glad you were honest with me."
+        )
+      );
+      w.append(
+        flowers(Array.of(lily, orchid, lily)),
+        card,
+        flowers(Array.of(orchid, lily, orchid)),
+        btn("Replay from Chapter I", "magic-btn ghost", () => go(1))
+      );
+    }
+    stage.append(w);
+  }
+  show(1);
+})();
