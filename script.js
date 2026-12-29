@@ -1,3 +1,4 @@
+window.onerror = (m, s, l) => { document.body.innerHTML = "<pre style='color:#fff;padding:80px 16px;white-space:pre-wrap;font-size:15px'>Line " + l + ": " + m + "</pre>"; };
 (() => {
   const c = document.getElementById("sceneCanvas");
   const x = c.getContext("2d", { alpha: false });
